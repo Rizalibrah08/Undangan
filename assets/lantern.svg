@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 260" fill="none">
+ <defs>
+  <linearGradient id="gold" x1="16" y1="130" x2="84" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#8c6323"/><stop offset=".28" stop-color="#edcf86"/><stop offset=".52" stop-color="#b58937"/><stop offset=".76" stop-color="#f7dfa0"/><stop offset="1" stop-color="#a4772c"/></linearGradient>
+  <linearGradient id="glass" x1="50" y1="125" x2="50" y2="218" gradientUnits="userSpaceOnUse"><stop stop-color="#fff6d8" stop-opacity=".85"/><stop offset="1" stop-color="#edd18b" stop-opacity=".5"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#efc96f" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="50" cy="175" rx="48" ry="68" fill="url(#light)"/>
+ <path d="M50 0v66" stroke="#b58b40" stroke-width="1.8"/>
+ <path d="M47 5h6m-6 9h6m-6 9h6m-6 9h6m-6 9h6m-6 9h6m-6 9h6" stroke="#e6c67d" stroke-width="1"/>
+ <circle cx="50" cy="72" r="6" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M50 79c-1 13-18 17-24 30h48C68 96 51 92 50 79Z" fill="url(#gold)" stroke="#a77a2b"/>
+ <path d="M39 105c3-6 8-12 11-18 3 6 8 12 11 18" stroke="#fff0bc" stroke-width="1.4"/>
+ <path d="m25 110-8 12 33 6 33-6-8-12H25Z" fill="url(#gold)" stroke="#a77a2b" stroke-width="1.5"/>
+ <path d="m19 123 4 87 27 13 27-13 4-87-31 5-31-5Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M34 127v87m32-87v87M50 130v89" stroke="url(#gold)" stroke-width="2"/>
+ <path d="M25 154c0-12 8-18 9-18m32 0c1 0 9 6 9 18M38 153c0-11 12-17 12-17s12 6 12 17" stroke="#c49b4c" stroke-width="1.3"/>
+ <path d="M44 190h12v21H44z" fill="#fff4cc" stroke="#d6ad59"/>
+ <path d="M50 171c-9 10-7 17 0 18 7-1 8-8 0-18Z" fill="#efbd57"/><path d="M50 179c-4 5-3 8 0 9 3-1 4-4 0-9Z" fill="#fff9e0"/>
+ <path d="m22 211 28 12 28-12-6 13-22 10-22-10-6-13Z" fill="url(#gold)" stroke="#a77a2b" stroke-width="1.5"/>
+ <path d="M42 232h16l-3 8H45l-3-8Z" fill="url(#gold)"/><path d="M50 240v9" stroke="#af8130" stroke-width="2"/><path d="m50 247 4 5-4 5-4-5 4-5Z" fill="url(#gold)"/>
+</svg>
