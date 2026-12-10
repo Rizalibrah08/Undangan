@@ -178,7 +178,7 @@ footer p{color:#e8dfc9}
 </section>
 <footer><div class="orn">❧ ✦ ❧</div><p>Merupakan suatu kehormatan bagi kami atas kehadiran dan doa restu Anda.</p><b>Dengan penuh rasa syukur</b></footer>
 </main>
-<audio id="background-music" loop preload="none" src="assets/sabilulungan.mp3" hidden></audio>
+<audio id="background-music" autoplay loop preload="auto" src="assets/thank-you-allah.mp3" hidden></audio>
 <button class="music-toggle" id="music-toggle" type="button" aria-label="Putar musik pengiring" aria-pressed="false" hidden>
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="18" cy="16" rx="3" ry="3"/></svg>
  <span id="music-toggle-label">Putar musik</span>
@@ -225,7 +225,7 @@ function updateMusicControl(){
  musicToggleLabel.textContent = playing ? 'Jeda musik' : 'Putar musik';
 }
 function playBackgroundMusic(){
- // Playback starts inside a visitor's gesture, as required by mobile browsers.
+ // Try autoplay, and keep the manual control available if the browser blocks it.
  backgroundMusic.play().catch(updateMusicControl);
 }
 musicToggle.addEventListener('click', () => {
@@ -234,10 +234,12 @@ musicToggle.addEventListener('click', () => {
  else backgroundMusic.pause();
 });
 for (const event of ['play', 'pause', 'ended', 'error']) backgroundMusic.addEventListener(event, updateMusicControl);
-document.querySelector('.hero .btn').addEventListener('click', () => {
- if (!musicChoiceMade) playBackgroundMusic();
+document.addEventListener('click', () => {
+ if (!musicChoiceMade && backgroundMusic.paused) playBackgroundMusic();
 }, {once:true});
 musicToggle.hidden = false;
+updateMusicControl();
+playBackgroundMusic();
 const target = new Date('2026-12-20T10:00:00+07:00').getTime();
 function tick(){
  let d=Math.max(0,target-Date.now());
