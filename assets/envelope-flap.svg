@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 168" fill="none">
+ <defs>
+  <linearGradient id="paper" x1="240" y1="0" x2="240" y2="168" gradientUnits="userSpaceOnUse"><stop stop-color="#39665a"/><stop offset="1" stop-color="#254c42"/></linearGradient>
+  <pattern id="linen" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5H4M.5 0V4" stroke="#fff7dc" stroke-opacity=".04" stroke-width=".5"/></pattern>
+  <clipPath id="flap"><path d="M1 0h478L256 158q-16 14-32 0L1 0Z"/></clipPath>
+ </defs>
+ <path d="M1 0h478L256 158q-16 14-32 0L1 0Z" fill="url(#paper)"/>
+ <path d="m2 1 222 157q16 14 32 0L478 1" stroke="#152f27" stroke-opacity=".4" stroke-width="2"/>
+ <path d="m18 6 210 144q12 9 24 0L462 6" stroke="#d7c48a" stroke-opacity=".6"/>
+ <path d="M0 0h480v168H0z" fill="url(#linen)" clip-path="url(#flap)"/>
+</svg>

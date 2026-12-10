@@ -50,6 +50,43 @@ footer p{color:#e8dfc9}
 .music-toggle[hidden]{display:none}
 .music-toggle svg{width:1.25rem;height:1.25rem;flex-shrink:0}
 .music-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.invitation-cover{inset:0;width:min(100%,720px);max-width:none;height:100dvh;max-height:none;margin:auto;padding:2rem 1.25rem;border:0;color:var(--ink);background:radial-gradient(ellipse at center,#fffdf4 0,#f8edcf 72%,#e7d5a9 100%);text-align:center}
+.invitation-cover[open]{display:flex;flex-direction:column}
+.invitation-cover::backdrop{background:#102829}
+.cover-content{position:relative;margin:auto;width:100%;max-width:28rem}
+.cover-name{font-size:clamp(2.25rem,8vw,3rem);line-height:1.1;margin:.75rem 0;color:var(--ink)}
+.cover-heading .small{font-size:.875rem;margin:1rem 0 0;color:#65716b}
+.cover-heading .kicker{letter-spacing:.1875rem}
+.cover-border{position:absolute;inset:1.25rem;border:1px solid #cdbb9144;pointer-events:none;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s cubic-bezier(.22,1,.36,1)}
+.envelope{position:relative;width:min(84%,20rem);aspect-ratio:1.6;margin:2rem auto 2.5rem;perspective:1000px;transform:rotate(-3deg);transition:transform 1s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 10px 12px #173b3b26)}
+.envelope-back{position:absolute;inset:0;background:url('assets/envelope-back.svg') center/100% 100% no-repeat}
+.envelope-letter{position:absolute;inset:8% 7% 6%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:.75rem;background:#fffaf0;border:1px solid #dfc27e;box-shadow:0 2px 8px #8761261a;transition:transform .75s cubic-bezier(.22,1,.36,1) .25s}
+.letter-photo{width:2.75rem;height:2.75rem;flex-shrink:0;object-fit:cover;object-position:50% 40%;border:2px solid var(--gold);border-radius:50%}
+.letter-name{font:bold clamp(1rem,4vw,1.25rem)/1.2 Georgia,serif;color:var(--ink)}
+.letter-caption{font:.75rem/1.4 Arial,sans-serif;color:#876126}
+.envelope-front{position:absolute;inset:0;z-index:3;background:url('assets/envelope-front.svg') center/100% 100% no-repeat}
+.envelope-flap{position:absolute;inset:0 0 44%;z-index:4;background:url('assets/envelope-flap.svg') center/100% 100% no-repeat;transform-origin:50% 0;backface-visibility:hidden;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.envelope-seal{position:absolute;left:50%;top:54%;z-index:5;display:grid;place-items:center;width:2.75rem;height:2.75rem;border:3px double #e5c980;border-radius:50%;background:linear-gradient(135deg,#b28a42,#e1c378 45%,#a67d35);color:#62451e;font:1.5rem Georgia,serif;box-shadow:0 3px 5px #10282944,inset 0 0 0 2px #9c763833;transform:translate(-50%,-50%);transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s cubic-bezier(.22,1,.36,1)}
+.envelope-seal:before{content:"";position:absolute;inset:4px;border:1px solid #9f793f88;border-radius:50%}
+.cover-heading,.cover-actions{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s cubic-bezier(.22,1,.36,1)}
+.cover-lamp{position:absolute;top:0;width:clamp(2.25rem,8vw,3rem);pointer-events:none;opacity:.8}
+.cover-lamp--left{left:4%}.cover-lamp--right{right:4%}
+.cover-lamp{transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.cover-open{border:0;cursor:pointer;min-height:44px}
+.cover-actions .small{font-size:.875rem;line-height:1.6;margin:.75rem 0 0;color:#65716b}
+.cover-open:disabled{cursor:default}
+@keyframes cover-recede{to{opacity:0;transform:scale(1.035)}}
+@keyframes invitation-unveil{from{opacity:0;transform:translateY(1.5rem) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.is-opening .envelope-flap{transform:rotateX(180deg)}
+.is-opening .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+.is-opening .envelope{transform:translateY(1.5rem) rotate(0deg) scale(1.04)}
+.is-opening .envelope-letter{transform:translateY(-70%) scale(1.03)}
+.is-opening .cover-heading{opacity:0;transform:translateY(-2rem)}
+.is-opening .cover-actions{opacity:0;transform:translateY(3rem)}
+.is-opening .cover-lamp{transform:translateY(-1rem)}
+.is-opening .cover-border{opacity:0;transform:scale(1.12)}
+.invitation-cover.is-opening{animation:cover-recede .4s cubic-bezier(.22,1,.36,1) .7s forwards;pointer-events:none;overflow:hidden}
+.page.is-unveiled .hero>div> *{animation-name:invitation-unveil}
 /* A short entrance sequence; all content remains readable without JavaScript. */
 @keyframes invitation-enter{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:translateY(0)}}
 @keyframes frame-light{0%,100%{opacity:0}45%{opacity:.8}}
@@ -75,6 +112,7 @@ footer p{color:#e8dfc9}
 /* Keep the invitation readable on phones, including a wide desktop-mode viewport. */
 @media (max-width:600px), (max-device-width:600px) and (orientation:portrait){
  .page{max-width:none;box-shadow:none}
+ .invitation-cover{width:100%}
  .lantern-scene{width:100%}
  .hero{min-height:100svh;padding:2rem 1.25rem}
  .hero:before,.hero:after{left:.75rem;right:.75rem;height:.5rem}
@@ -111,10 +149,39 @@ footer p{color:#e8dfc9}
  .btn{transition:none}
  .btn:hover,.btn:active{transform:none}
  .lantern{transform:none}
+ .invitation-cover.is-opening,.page.is-unveiled .hero>div> *{animation:none}
+ .invitation-cover *{transition:none}
 }
 </style>
 </head>
 <body>
+<dialog class="invitation-cover" id="invitation-cover" aria-labelledby="cover-title" aria-describedby="cover-hint">
+ <div class="cover-border" aria-hidden="true"></div>
+ <img class="cover-lamp cover-lamp--left" src="assets/lantern.svg" width="100" height="260" alt="">
+ <img class="cover-lamp cover-lamp--right" src="assets/lantern.svg" width="100" height="260" alt="">
+ <div class="cover-content">
+  <div class="cover-heading">
+   <p class="kicker">Undangan Khitanan</p>
+   <h2 class="cover-name" id="cover-title">Esa Aldesy<br>Praumeru</h2>
+   <p class="small">Minggu, 20 Desember 2026</p>
+  </div>
+  <div class="envelope" aria-hidden="true">
+   <div class="envelope-back"></div>
+   <div class="envelope-letter">
+    <img class="letter-photo" src="assets/esa.jpeg" width="520" height="448" alt="">
+    <span class="letter-name">Esa Aldesy Praumeru</span>
+    <span class="letter-caption">Dengan penuh rasa syukur</span>
+   </div>
+   <div class="envelope-front"></div>
+   <div class="envelope-flap"></div>
+   <div class="envelope-seal">E</div>
+  </div>
+  <div class="cover-actions">
+   <button class="btn cover-open" id="open-invitation" type="button" autofocus>Buka Undangan</button>
+   <p class="small" id="cover-hint">Sebuah undangan istimewa untuk Anda.<br>Ketuk untuk membuka dengan iringan musik.</p>
+  </div>
+ </div>
+</dialog>
 <div class="lantern-scene" aria-hidden="true">
  <img class="lantern lantern--left" src="assets/lantern.svg" width="100" height="260" alt="" draggable="false">
  <img class="lantern lantern--small-left" src="assets/lantern.svg" width="100" height="260" alt="" draggable="false">
@@ -217,7 +284,6 @@ document.addEventListener('visibilitychange', resetLanterns);
 const backgroundMusic = document.getElementById('background-music');
 const musicToggle = document.getElementById('music-toggle');
 const musicToggleLabel = document.getElementById('music-toggle-label');
-let musicChoiceMade = false;
 function updateMusicControl(){
  const playing = !backgroundMusic.paused && !backgroundMusic.error;
  musicToggle.setAttribute('aria-pressed', String(playing));
@@ -229,17 +295,40 @@ function playBackgroundMusic(){
  backgroundMusic.play().catch(updateMusicControl);
 }
 musicToggle.addEventListener('click', () => {
- musicChoiceMade = true;
  if (backgroundMusic.paused) playBackgroundMusic();
  else backgroundMusic.pause();
 });
 for (const event of ['play', 'pause', 'ended', 'error']) backgroundMusic.addEventListener(event, updateMusicControl);
-document.addEventListener('click', () => {
- if (!musicChoiceMade && backgroundMusic.paused) playBackgroundMusic();
-}, {once:true});
+const invitationCover = document.getElementById('invitation-cover');
+document.getElementById('open-invitation').addEventListener('click', event => {
+ // Start audio during the tap, before animation or any asynchronous work.
+ playBackgroundMusic();
+ event.currentTarget.disabled = true;
+ let openingFinished = false;
+ let openingFallback;
+ function finishOpening(){
+  if (openingFinished) return;
+  openingFinished = true;
+  clearTimeout(openingFallback);
+  invitationCover.removeEventListener('animationend', onOpeningEnd);
+  document.querySelector('.page').classList.add('is-unveiled');
+  invitationCover.close();
+  document.querySelector('.hero .btn').focus({preventScroll:true});
+ }
+ function onOpeningEnd(animationEvent){
+  if (animationEvent.target === invitationCover && animationEvent.animationName === 'cover-recede') finishOpening();
+ }
+ if (lanternReducedMotion.matches) finishOpening();
+ else {
+  invitationCover.addEventListener('animationend', onOpeningEnd);
+  invitationCover.classList.add('is-opening');
+  openingFallback = setTimeout(finishOpening, 1400);
+ }
+});
 musicToggle.hidden = false;
 updateMusicControl();
 playBackgroundMusic();
+invitationCover.showModal();
 const target = new Date('2026-12-20T10:00:00+07:00').getTime();
 function tick(){
  let d=Math.max(0,target-Date.now());
