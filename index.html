@@ -38,6 +38,27 @@ p{font:15px/1.8 Arial,sans-serif;color:#394b46}
 .mapbox{background:#e9dfc6;border:1px solid #d6bd83;padding:22px}
 footer{padding:34px 20px;text-align:center;background:#173b3b;color:#fff}
 footer p{color:#e8dfc9}
+/* A short entrance sequence; all content remains readable without JavaScript. */
+@keyframes invitation-enter{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:translateY(0)}}
+@keyframes frame-light{0%,100%{opacity:0}45%{opacity:.8}}
+.hero>div> *{animation:invitation-enter .8s cubic-bezier(.22,1,.36,1) backwards}
+.hero>div>:nth-child(2){animation-delay:.04s}
+.hero>div>:nth-child(3){animation-delay:.08s}
+.hero>div>:nth-child(4){animation-delay:.12s}
+.hero>div>:nth-child(5){animation-delay:.16s}
+.hero>div>:nth-child(6){animation-delay:.20s}
+.hero>div>:nth-child(7){animation-delay:.24s}
+.hero>div>:nth-child(8){animation-delay:.28s}
+.hero>div>:nth-child(9){animation-delay:.32s}
+.hero>div>:nth-child(10){animation-delay:.36s}
+.portrait-frame{position:relative;width:fit-content;max-width:100%;margin:18px auto;border-radius:90px 90px 70px 70px}
+.portrait-frame .portrait{margin:0}
+.portrait-frame:after{content:"";position:absolute;inset:0;pointer-events:none;border:2px solid #fff2bd;border-radius:inherit;box-shadow:0 0 18px #d5ad5e66;opacity:0;animation:frame-light 2.4s cubic-bezier(.22,1,.36,1) .6s 2}
+.is-revealed{animation:invitation-enter .7s cubic-bezier(.22,1,.36,1) both}
+.btn{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .3s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.btn:hover{background:#173b3b;transform:translateY(-2px)}}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(max-width:420px){section{padding:44px 19px}h2{font-size:clamp(23px,6.5vw,27px)}}
 /* Keep the invitation readable on phones, including a wide desktop-mode viewport. */
 @media (max-width:600px), (max-device-width:600px) and (orientation:portrait){
@@ -47,6 +68,7 @@ footer p{color:#e8dfc9}
  .hero:before{top:.75rem}.hero:after{bottom:.75rem}
  .orn{font-size:2rem;letter-spacing:.5rem}
  .portrait{width:12rem;border-width:.25rem;border-radius:7rem 7rem 5rem 5rem;margin:1rem auto}
+ .portrait-frame{margin:1rem auto;border-radius:7rem 7rem 5rem 5rem}
  .kicker{font-size:.75rem;letter-spacing:.1875rem}
  .subtitle{font-size:1rem;line-height:1.5;letter-spacing:.0625rem}
  h1{font-size:clamp(2.5rem,12vw,3rem);margin:.75rem 0}
@@ -69,6 +91,12 @@ footer p{color:#e8dfc9}
 @media (min-width:601px) and (max-device-width:600px) and (orientation:portrait){
  html{font-size:calc(100vw / 22.5)}
 }
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero>div> *,.portrait-frame:after,.is-revealed{animation:none}
+ .btn{transition:none}
+ .btn:hover,.btn:active{transform:none}
+}
 </style>
 </head>
 <body>
@@ -77,7 +105,7 @@ footer p{color:#e8dfc9}
  <div>
   <div class="orn">❧ ✦ ❧</div>
   <div class="kicker">Undangan Khitanan</div>
-  <img class="portrait" src="assets/esa.jpeg" width="520" height="448" alt="Foto Esa">
+  <div class="portrait-frame"><img class="portrait" src="assets/esa.jpeg" width="520" height="448" alt="Foto Esa"></div>
   <div class="subtitle">Dengan memohon ridho Allah SWT</div>
   <h1>Esa Aldesy<br>Praumeru</h1>
   <p class="small">Putra pertama dari<br><b>Bpk. Arief Mahmudi, A.Md</b><br>&amp; <b>Ibu Desy Kaspariani, S.Sos., M.Pd., Gr</b></p>
@@ -139,5 +167,17 @@ function tick(){
  document.getElementById('secs').textContent=Math.floor(d%60000/1000);
 }
 tick();setInterval(tick,1000);
+// Reveal each section once, without scroll listeners or hidden fallback content.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const revealObserver = new IntersectionObserver((entries, observer) => {
+  for (const entry of entries) {
+   if (entry.isIntersecting) {
+    entry.target.classList.add('is-revealed');
+    observer.unobserve(entry.target);
+   }
+  }
+ }, {threshold:0.08});
+ document.querySelectorAll('section, footer').forEach(section => revealObserver.observe(section));
+}
 </script>
 </body></html>
