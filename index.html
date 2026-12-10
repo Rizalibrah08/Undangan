@@ -69,9 +69,6 @@ footer p{color:#e8dfc9}
 .envelope-seal{position:absolute;left:50%;top:54%;z-index:5;display:grid;place-items:center;width:2.75rem;height:2.75rem;border:3px double #e5c980;border-radius:50%;background:linear-gradient(135deg,#b28a42,#e1c378 45%,#a67d35);color:#62451e;font:1.5rem Georgia,serif;box-shadow:0 3px 5px #10282944,inset 0 0 0 2px #9c763833;transform:translate(-50%,-50%);transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s cubic-bezier(.22,1,.36,1)}
 .envelope-seal:before{content:"";position:absolute;inset:4px;border:1px solid #9f793f88;border-radius:50%}
 .cover-heading,.cover-actions{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s cubic-bezier(.22,1,.36,1)}
-.cover-lamp{position:absolute;top:0;width:clamp(2.25rem,8vw,3rem);pointer-events:none;opacity:.8}
-.cover-lamp--left{left:4%}.cover-lamp--right{right:4%}
-.cover-lamp{transition:transform 1s cubic-bezier(.22,1,.36,1)}
 .cover-open{border:0;cursor:pointer;min-height:44px}
 .cover-actions .small{font-size:.875rem;line-height:1.6;margin:.75rem 0 0;color:#65716b}
 .cover-open:disabled{cursor:default}
@@ -83,7 +80,6 @@ footer p{color:#e8dfc9}
 .is-opening .envelope-letter{transform:translateY(-70%) scale(1.03)}
 .is-opening .cover-heading{opacity:0;transform:translateY(-2rem)}
 .is-opening .cover-actions{opacity:0;transform:translateY(3rem)}
-.is-opening .cover-lamp{transform:translateY(-1rem)}
 .is-opening .cover-border{opacity:0;transform:scale(1.12)}
 .invitation-cover.is-opening{animation:cover-recede .4s cubic-bezier(.22,1,.36,1) .7s forwards;pointer-events:none;overflow:hidden}
 .page.is-unveiled .hero>div> *{animation-name:invitation-unveil}
@@ -157,8 +153,6 @@ footer p{color:#e8dfc9}
 <body>
 <dialog class="invitation-cover" id="invitation-cover" aria-labelledby="cover-title" aria-describedby="cover-hint">
  <div class="cover-border" aria-hidden="true"></div>
- <img class="cover-lamp cover-lamp--left" src="assets/lantern.svg" width="100" height="260" alt="">
- <img class="cover-lamp cover-lamp--right" src="assets/lantern.svg" width="100" height="260" alt="">
  <div class="cover-content">
   <div class="cover-heading">
    <p class="kicker">Undangan Khitanan</p>
