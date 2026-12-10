@@ -41,9 +41,8 @@ footer p{color:#e8dfc9}
 .music-card{max-width:520px;margin:32px auto 0;padding:20px 16px;border:1px solid #d6bd83;background:#fffaf0}
 .music-card h3{margin:0 0 8px;color:#876126}
 .music-card p{margin:8px 0 16px}
-.music-player{display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0}
-.music-link{color:var(--teal);text-underline-offset:3px}
-.music-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.music-player{display:block;width:100%;height:54px}
+.music-player:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 /* A short entrance sequence; all content remains readable without JavaScript. */
 @keyframes invitation-enter{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:translateY(0)}}
 @keyframes frame-light{0%,100%{opacity:0}45%{opacity:.8}}
@@ -94,7 +93,6 @@ footer p{color:#e8dfc9}
  section h3{font-size:1.25rem}
  footer{padding:2rem 1.25rem;font-size:1rem}
  .music-card{margin-top:2rem;padding:1.25rem .75rem}
- .music-player{min-height:12.5rem}
 }
 @media (min-width:601px) and (max-device-width:600px) and (orientation:portrait){
  html{font-size:calc(100vw / 22.5)}
@@ -133,8 +131,9 @@ footer p{color:#e8dfc9}
  <div class="music-card" aria-labelledby="music-title">
   <h3 id="music-title">Musik Pengiring</h3>
   <p class="small">Sabilulungan · Degung Sunda<br>Tekan tombol putar untuk menemani Anda membaca undangan.</p>
-  <iframe class="music-player" title="Musik pengiring Sabilulungan dari YouTube" src="https://www.youtube-nocookie.com/embed/PeJ-vJNw5JA?playsinline=1&amp;loop=1&amp;playlist=PeJ-vJNw5JA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-  <p class="small"><a class="music-link" href="https://youtu.be/PeJ-vJNw5JA" target="_blank" rel="noopener noreferrer">Dengarkan di YouTube</a></p>
+  <audio class="music-player" controls loop preload="none" aria-label="Musik pengiring Sabilulungan" src="assets/sabilulungan.mp3">
+   Browser Anda tidak mendukung pemutar audio. <a href="assets/sabilulungan.mp3">Buka musik pengiring</a>.
+  </audio>
  </div>
 </section>
 
