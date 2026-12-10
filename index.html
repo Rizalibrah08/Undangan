@@ -99,7 +99,16 @@ footer p{color:#e8dfc9}
 .portrait-frame{position:relative;width:fit-content;max-width:100%;margin:18px auto;border-radius:90px 90px 70px 70px}
 .portrait-frame .portrait{margin:0}
 .portrait-frame:after{content:"";position:absolute;inset:0;pointer-events:none;border:2px solid #fff2bd;border-radius:inherit;box-shadow:0 0 18px #d5ad5e66;opacity:0;animation:frame-light 2.4s cubic-bezier(.22,1,.36,1) .6s 2}
-.is-revealed{animation:invitation-enter .7s cubic-bezier(.22,1,.36,1) both}
+/* Blocks enter and leave with separate motion for cards, dividers and countdown cells. */
+.scroll-reveal{opacity:0;transform:translateY(1.5rem);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
+.scroll-reveal:not(.is-visible){transition-delay:0ms}
+p.scroll-reveal{transform:translateY(.875rem)}
+.detail.scroll-reveal{transform:translateY(2rem) scale(.97)}
+.rule.scroll-reveal{transform:scaleX(.25);transform-origin:center}
+.unit.scroll-reveal{transform:translateY(1.75rem) scale(.95)}
+.scroll-reveal.is-visible,.scroll-reveal:focus-within{opacity:1;transform:none}
+.scroll-reveal:focus-within{transition:none}
+footer>b.scroll-reveal{display:block}
 .btn{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .3s cubic-bezier(.22,1,.36,1)}
 @media(hover:hover){.btn:hover{background:#173b3b;transform:translateY(-2px)}}
 .btn:active{transform:scale(.98)}
@@ -141,12 +150,13 @@ footer p{color:#e8dfc9}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .hero>div> *,.portrait-frame:after,.is-revealed{animation:none}
+ .hero>div> *,.portrait-frame:after{animation:none}
  .btn{transition:none}
  .btn:hover,.btn:active{transform:none}
  .lantern{transform:none}
  .invitation-cover.is-opening,.page.is-unveiled .hero>div> *{animation:none}
  .invitation-cover *{transition:none}
+ .scroll-reveal,p.scroll-reveal,.detail.scroll-reveal,.rule.scroll-reveal,.unit.scroll-reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
@@ -332,17 +342,34 @@ function tick(){
  document.getElementById('secs').textContent=Math.floor(d%60000/1000);
 }
 tick();setInterval(tick,1000);
-// Reveal each section once, without scroll listeners or hidden fallback content.
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
- const revealObserver = new IntersectionObserver((entries, observer) => {
+// Separate entry/exit boundaries prevent flicker while a transformed block crosses an edge.
+if ('IntersectionObserver' in window && !lanternReducedMotion.matches) {
+ const revealObserver = new IntersectionObserver(entries => {
+  let stagger = 0;
   for (const entry of entries) {
    if (entry.isIntersecting) {
-    entry.target.classList.add('is-revealed');
-    observer.unobserve(entry.target);
+    if (!entry.target.classList.contains('unit')) {
+     entry.target.style.setProperty('--reveal-delay', `${Math.min(stagger++, 3) * 60}ms`);
+    }
+    entry.target.classList.add('is-visible');
    }
   }
- }, {threshold:0.08});
- document.querySelectorAll('section, footer').forEach(section => revealObserver.observe(section));
+ }, {threshold:.12, rootMargin:'-48px 0px -48px 0px'});
+ const exitObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+   if (!entry.isIntersecting) entry.target.classList.remove('is-visible');
+  }
+ }, {threshold:0, rootMargin:'-12px 0px -12px 0px'});
+ const revealTargets = document.querySelectorAll('main section > :not(.btn):not(.orn):not(.count), .count > .unit, main footer > p, main footer > b');
+ for (const block of revealTargets) {
+  block.classList.add('scroll-reveal');
+  if (block.classList.contains('unit')) {
+   const index = [...block.parentElement.children].indexOf(block);
+   block.style.setProperty('--reveal-delay', `${index * 80}ms`);
+  }
+  revealObserver.observe(block);
+  exitObserver.observe(block);
+ }
 }
 </script>
 </body></html>
